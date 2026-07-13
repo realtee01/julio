@@ -89,58 +89,69 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="bg-[#2c1608] border-t border-[#40220d] pt-24 pb-8 px-6 relative overflow-hidden flex flex-col items-center mt-auto">
-        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-4 gap-12 relative z-10">
-          <div className="col-span-1 md:col-span-2 flex flex-col space-y-6">
-            <Link to="/" className="uppercase text-5xl text-white font-modak tracking-wider">Julio</Link>
-            <p className="text-zinc-400 font-inter max-w-sm">The ultimate artisanal pizzas. Fresh ingredients, perfect bake, unforgettable taste.</p>
-            <div className="flex space-x-4 pt-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-[#40220d] flex items-center justify-center text-white hover:bg-[#f91814] transition-colors">
+      <footer className="bg-[#f91814] text-white pt-12 md:pt-16 pb-6 px-6 relative overflow-hidden flex flex-col items-center mt-auto">
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-6 relative z-10">
+          
+          <div className="col-span-1 md:col-span-12 lg:col-span-5 flex flex-col space-y-4 md:space-y-6">
+            <Link to="/" className="uppercase text-5xl md:text-6xl text-white font-modak tracking-wider">Julio</Link>
+            <p className="text-white/80 font-inter max-w-sm text-sm leading-relaxed">
+              Elevating the art of pizza making. Artisanal ingredients, traditional methods, and a passion for culinary excellence.
+            </p>
+            <div className="flex space-x-6 pt-2">
+              <a href="#" className="text-white/70 hover:text-white transition-colors duration-300">
                 <iconify-icon icon="mdi:instagram" class="text-xl"></iconify-icon>
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-[#40220d] flex items-center justify-center text-white hover:bg-[#f91814] transition-colors">
+              <a href="#" className="text-white/70 hover:text-white transition-colors duration-300">
                 <iconify-icon icon="mdi:facebook" class="text-xl"></iconify-icon>
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-[#40220d] flex items-center justify-center text-white hover:bg-[#f91814] transition-colors">
+              <a href="#" className="text-white/70 hover:text-white transition-colors duration-300">
                 <iconify-icon icon="mdi:twitter" class="text-xl"></iconify-icon>
               </a>
             </div>
           </div>
           
-          <div className="flex flex-col space-y-6">
-            <h4 className="font-mouse text-2xl uppercase tracking-wider text-white">Useful Links</h4>
+          <div className="col-span-1 md:col-span-4 lg:col-span-3 flex flex-col space-y-4 md:space-y-6">
+            <h4 className="font-inter text-xs uppercase tracking-[0.2em] text-white/90 font-semibold">Explore</h4>
             <ul className="flex flex-col space-y-3">
               {navLinks.map(link => (
-                <li key={link.path}><Link to={link.path} className="text-zinc-400 hover:text-white transition-colors text-sm uppercase tracking-tight">{link.name}</Link></li>
+                <li key={link.path}>
+                  <Link to={link.path} className="text-white/70 hover:text-white transition-colors text-sm font-inter">
+                    {link.name}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
           
-          <div className="flex flex-col space-y-6">
-            <h4 className="font-mouse text-2xl uppercase tracking-wider text-white">Newsletter</h4>
-            <p className="text-zinc-400 text-sm">Subscribe for our exclusive offers.</p>
-            <div className="flex mt-2">
-              <input type="email" placeholder="Your email" className="bg-[#40220d] border border-[#583115] text-white placeholder:text-zinc-500 rounded-l-full px-4 py-2 w-full focus:outline-none focus:border-[#f91814] transition-colors text-sm" />
-              <button className="bg-[#f91814] hover:bg-red-700 transition-colors text-white rounded-r-full px-4 py-2 flex items-center justify-center">
+          <div className="col-span-1 md:col-span-8 lg:col-span-4 flex flex-col space-y-4 md:space-y-6">
+            <h4 className="font-inter text-xs uppercase tracking-[0.2em] text-white/90 font-semibold">Stay Inspired</h4>
+            <p className="text-white/80 text-sm font-inter">Subscribe to receive exclusive offers and updates from our kitchen.</p>
+            <div className="relative mt-2">
+              <input 
+                type="email" 
+                placeholder="Enter your email" 
+                className="bg-transparent border-b border-white/30 text-white placeholder:text-white/60 w-full py-3 pr-10 focus:outline-none focus:border-white transition-colors text-sm font-inter" 
+              />
+              <button className="absolute right-0 top-1/2 -translate-y-1/2 text-white/70 hover:text-white transition-colors">
                 <iconify-icon icon="solar:arrow-right-linear" class="text-xl"></iconify-icon>
               </button>
             </div>
           </div>
         </div>
         
-        <div className="mt-24 w-full flex justify-center overflow-hidden">
-          <span className="text-[25vw] leading-none font-modak text-[#f91814] opacity-20 select-none translate-y-12">JULIO</span>
+        <div className="mt-8 md:mt-12 w-full flex justify-center overflow-hidden pointer-events-none">
+          <span className="text-[18vw] leading-none font-modak text-[#d9120e] select-none translate-y-3 md:translate-y-4">JULIO</span>
         </div>
         
-        <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center mt-12 pt-8 border-t border-[#40220d]/50 relative z-10 text-xs text-zinc-500">
-          <div className="flex flex-col md:flex-row items-center gap-3">
-            <p>&copy; {new Date().getFullYear()} JULIO Pizza. All rights reserved.</p>
-            <span className="hidden md:block w-1 h-1 rounded-full bg-zinc-700"></span>
-            <span className="uppercase tracking-[0.2em] text-[9px] font-medium opacity-60 hover:opacity-100 transition-all cursor-default">BUILDWITHTOBI</span>
+        <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center mt-4 md:mt-6 pt-4 md:pt-6 border-t border-[#d9120e] relative z-10 text-xs text-white/70 font-inter gap-4 md:gap-0">
+          <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4 text-center md:text-left">
+            <p>&copy; {new Date().getFullYear()} JULIO Pizza.</p>
+            <span className="hidden md:block w-1 h-1 rounded-full bg-white/30"></span>
+            <span className="uppercase tracking-[0.2em] text-[10px] font-medium opacity-80 hover:opacity-100 transition-all cursor-default">BUILDWITHTOBI</span>
           </div>
-          <div className="flex space-x-4 mt-4 md:mt-0">
-            <a href="#" className="hover:text-white transition-colors">Legal Notice</a>
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+          <div className="flex space-x-6 uppercase tracking-wider text-[10px]">
+            <a href="#" className="hover:text-white transition-colors duration-300">Legal Notice</a>
+            <a href="#" className="hover:text-white transition-colors duration-300">Privacy Policy</a>
           </div>
         </div>
       </footer>

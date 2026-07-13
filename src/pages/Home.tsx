@@ -1,10 +1,17 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import ScrollStack, { ScrollStackItem } from '../components/ScrollStack';
 import { IMAGES } from '../data';
 
 export default function Home() {
+  const galleryRef = useRef<HTMLDivElement>(null);
+
+  const scrollGalleryRight = () => {
+    if (galleryRef.current) {
+      galleryRef.current.scrollBy({ left: 300, behavior: 'smooth' });
+    }
+  };
   return (
     <>
       {/* SECTION 2 - Hero */}
@@ -138,12 +145,17 @@ export default function Home() {
                 { img: IMAGES.ingredients.tomato, title: "Fresh Tomatoes", desc: "Hand-picked San Marzano" },
                 { img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk62OBoJl4MBahkLZbkO10XKP_twp-Hd5qKZHDdtO0yRawexf2o8JJ3WQ&s=10", title: "Melted Mozzarella", desc: "100% Buffalo Milk" },
                 { img: IMAGES.ingredients.dough, title: "Artisan Dough", desc: "72-hour Fermentation" },
-                { img: IMAGES.ingredients.basil, title: "Fresh Basil", desc: "Locally Grown" }
+                { img: IMAGES.ingredients.basil, title: "Fresh Basil", desc: "Locally Grown" },
+                { img: "https://images.pexels.com/photos/11710529/pexels-photo-11710529.jpeg", title: "Pepperoni", desc: "Aged & Cured" },
+                { img: "https://images.pexels.com/photos/29935496/pexels-photo-29935496.jpeg", title: "Mushrooms", desc: "Earthy & Fresh" },
+                { img: "https://images.pexels.com/photos/175740/pexels-photo-175740.jpeg", title: "Black Olives", desc: "Mediterranean Sourced" },
+                { img: "https://images.pexels.com/photos/34413630/pexels-photo-34413630.jpeg", title: "Prosciutto", desc: "Thinly Sliced" },
+                { img: "https://images.pexels.com/photos/8963968/pexels-photo-8963968.jpeg", title: "Truffle Oil", desc: "Aromatic Finish" }
               ].map((item, idx) => (
                 <ScrollStackItem key={idx}>
                   <div className="bg-[#FFF9F2] rounded-[2rem] p-6 shadow-sm border border-[#eaddcf] flex flex-col items-center">
-                    <div className="w-full h-48 md:h-64 flex items-center justify-center mb-6">
-                      <img src={item.img} alt={item.title} className="w-full h-full object-contain mix-blend-multiply" />
+                    <div className="w-full h-48 md:h-64 flex items-center justify-center mb-6 rounded-2xl overflow-hidden bg-white/50">
+                      <img src={item.img} alt={item.title} className="w-full h-full object-cover" />
                     </div>
                     <div className="text-center">
                       <h4 className="font-mouse text-3xl uppercase tracking-wider text-[#f91814]">{item.title}</h4>
@@ -158,20 +170,45 @@ export default function Home() {
       </section>
 
       {/* NEW PREMIUM SECTION - Gallery Marquee */}
-      <section className="py-24 bg-white overflow-hidden flex flex-col border-y border-zinc-100">
-        <div className="flex space-x-6 w-[200vw] animate-pulse" style={{ animationDuration: '2s' }}>
-          {/* We'd normally use a real CSS animation here, but flex gap is fine for static feel */}
-          <div className="flex gap-6 px-3">
+      <section className="py-24 bg-white flex flex-col border-y border-zinc-100 relative">
+        <div className="w-full px-6 mb-6 flex justify-end">
+          <div className="flex items-center space-x-2 text-zinc-400">
+            <span className="font-mouse uppercase tracking-widest text-lg">Slide for more</span>
+            <iconify-icon icon="solar:arrow-right-linear" class="text-xl animate-pulse"></iconify-icon>
+          </div>
+        </div>
+        
+        <div className="absolute right-4 top-1/2 -translate-y-1/2 z-20 md:hidden mt-6">
+          <button 
+            onClick={scrollGalleryRight}
+            className="w-12 h-12 bg-white/90 backdrop-blur-sm shadow-xl rounded-full flex items-center justify-center text-[#f91814] border border-zinc-100 active:scale-95 transition-transform"
+            aria-label="Scroll right"
+          >
+            <iconify-icon icon="solar:alt-arrow-right-linear" class="text-2xl"></iconify-icon>
+          </button>
+        </div>
+        
+        <div 
+          ref={galleryRef}
+          className="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar w-full pb-8"
+        >
+          <div className="flex gap-6 px-6">
              {IMAGES.gallery.map((img, i) => (
-                <div key={i} className="w-64 md:w-96 aspect-square rounded-[2rem] overflow-hidden flex-shrink-0 relative group">
+                <div key={i} className="w-72 md:w-96 aspect-[4/5] md:aspect-square rounded-[2rem] overflow-hidden flex-shrink-0 relative group snap-center">
                   <img src={img} alt="Gallery" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                    <span className="text-[#F4A804] font-mouse tracking-widest uppercase text-sm mb-1 transform translate-y-4 group-hover:translate-y-0 group-active:translate-y-0 transition-transform duration-300">Our Craft</span>
+                    <h4 className="text-white font-modak text-2xl tracking-wide transform translate-y-4 group-hover:translate-y-0 group-active:translate-y-0 transition-transform duration-300 delay-75">Artisan Details</h4>
+                  </div>
                 </div>
              ))}
              {IMAGES.gallery.map((img, i) => (
-                <div key={`dup-${i}`} className="w-64 md:w-96 aspect-square rounded-[2rem] overflow-hidden flex-shrink-0 relative group">
+                <div key={`dup-${i}`} className="w-72 md:w-96 aspect-[4/5] md:aspect-square rounded-[2rem] overflow-hidden flex-shrink-0 relative group snap-center">
                   <img src={img} alt="Gallery" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                    <span className="text-[#F4A804] font-mouse tracking-widest uppercase text-sm mb-1 transform translate-y-4 group-hover:translate-y-0 group-active:translate-y-0 transition-transform duration-300">Our Craft</span>
+                    <h4 className="text-white font-modak text-2xl tracking-wide transform translate-y-4 group-hover:translate-y-0 group-active:translate-y-0 transition-transform duration-300 delay-75">Artisan Details</h4>
+                  </div>
                 </div>
              ))}
           </div>

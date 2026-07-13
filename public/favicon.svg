@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Modak&amp;display=swap');
+    text {
+      font-family: 'Modak', cursive;
+      font-size: 36px;
+      fill: #f91814;
+      text-transform: uppercase;
+    }
+  </style>
+  <text y="50%" x="50%" dominant-baseline="middle" text-anchor="middle">JULIO</text>
+</svg>
