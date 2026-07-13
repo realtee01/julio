@@ -1,33 +1,33 @@
 export const IMAGES = {
-  hero: "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070&auto=format&fit=crop",
-  about1: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?q=80&w=2070&auto=format&fit=crop",
-  about2: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=2069&auto=format&fit=crop",
-  about3: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?q=80&w=2070&auto=format&fit=crop",
-  experience: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1981&auto=format&fit=crop",
+  hero: "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=60&w=1200&auto=format&fit=crop",
+  about1: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?q=60&w=800&auto=format&fit=crop",
+  about2: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=60&w=800&auto=format&fit=crop",
+  about3: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?q=60&w=800&auto=format&fit=crop",
+  experience: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=60&w=800&auto=format&fit=crop",
   ingredients: {
-    tomato: "https://images.unsplash.com/photo-1582284540020-8acbe03f4924?q=80&w=1935&auto=format&fit=crop",
-    cheese: "https://images.unsplash.com/photo-1631379578027-11441c52b0b1?q=80&w=1974&auto=format&fit=crop",
-    dough: "https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=2072&auto=format&fit=crop",
-    basil: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?q=80&w=2070&auto=format&fit=crop"
+    tomato: "https://images.unsplash.com/photo-1582284540020-8acbe03f4924?q=60&w=800&auto=format&fit=crop",
+    cheese: "https://images.unsplash.com/photo-1631379578027-11441c52b0b1?q=60&w=800&auto=format&fit=crop",
+    dough: "https://images.unsplash.com/photo-1509440159596-0249088772ff?q=60&w=800&auto=format&fit=crop",
+    basil: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?q=60&w=800&auto=format&fit=crop"
   },
   locations: {
-    berlin: "https://images.unsplash.com/photo-1560969184-10fe8719e047?q=80&w=2070&auto=format&fit=crop",
-    london: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=2070&auto=format&fit=crop",
-    newYork: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=2070&auto=format&fit=crop",
-    sydney: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=80&w=2070&auto=format&fit=crop",
-    tokyo: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1994&auto=format&fit=crop"
+    berlin: "https://images.unsplash.com/photo-1560969184-10fe8719e047?q=60&w=800&auto=format&fit=crop",
+    london: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=60&w=800&auto=format&fit=crop",
+    newYork: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=60&w=800&auto=format&fit=crop",
+    sydney: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=60&w=800&auto=format&fit=crop",
+    tokyo: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=60&w=800&auto=format&fit=crop"
   },
-  cta: "https://images.unsplash.com/photo-1593504049359-74330189a345?q=80&w=1927&auto=format&fit=crop",
+  cta: "https://images.unsplash.com/photo-1593504049359-74330189a345?q=60&w=800&auto=format&fit=crop",
   gallery: [
-    "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1981&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1590947132387-155cc02f3212?q=80&w=2070&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=2069&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=60&w=800&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=60&w=800&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1590947132387-155cc02f3212?q=60&w=800&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=60&w=800&auto=format&fit=crop"
   ],
-  chef: "https://images.pexels.com/photos/28997696/pexels-photo-28997696.jpeg",
-  storyHero: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?q=80&w=2070&auto=format&fit=crop",
-  extra1: "https://images.pexels.com/photos/6493570/pexels-photo-6493570.jpeg",
-  extra2: "https://images.pexels.com/photos/35068371/pexels-photo-35068371.jpeg"
+  chef: "https://images.pexels.com/photos/28997696/pexels-photo-28997696.jpeg?auto=compress&cs=tinysrgb&w=800",
+  storyHero: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?q=60&w=800&auto=format&fit=crop",
+  extra1: "https://images.pexels.com/photos/6493570/pexels-photo-6493570.jpeg?auto=compress&cs=tinysrgb&w=800",
+  extra2: "https://images.pexels.com/photos/35068371/pexels-photo-35068371.jpeg?auto=compress&cs=tinysrgb&w=800"
 };
 
 export const TOPPINGS = [

@@ -130,8 +130,12 @@ export default function Home() {
       {/* SECTION 5 - Ingredients */}
       <section className="bg-[#F4EBE1] py-32 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-6xl font-modak text-[#f91814] uppercase">Premium Ingredients</h2>
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-6xl font-modak text-[#f91814] uppercase mb-4">Premium Ingredients</h2>
+            <div className="flex items-center justify-center space-x-2 text-zinc-500">
+              <span className="font-mouse uppercase tracking-widest text-xl">Slide down for more</span>
+              <iconify-icon icon="solar:arrow-down-linear" class="text-xl animate-bounce"></iconify-icon>
+            </div>
           </div>
           <div className="h-[70vh] md:h-[800px] w-full max-w-2xl mx-auto rounded-[3rem] overflow-hidden bg-white shadow-xl border border-zinc-100">
             <ScrollStack 
@@ -146,11 +150,11 @@ export default function Home() {
                 { img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk62OBoJl4MBahkLZbkO10XKP_twp-Hd5qKZHDdtO0yRawexf2o8JJ3WQ&s=10", title: "Melted Mozzarella", desc: "100% Buffalo Milk" },
                 { img: IMAGES.ingredients.dough, title: "Artisan Dough", desc: "72-hour Fermentation" },
                 { img: IMAGES.ingredients.basil, title: "Fresh Basil", desc: "Locally Grown" },
-                { img: "https://images.pexels.com/photos/11710529/pexels-photo-11710529.jpeg", title: "Pepperoni", desc: "Aged & Cured" },
-                { img: "https://images.pexels.com/photos/29935496/pexels-photo-29935496.jpeg", title: "Mushrooms", desc: "Earthy & Fresh" },
-                { img: "https://images.pexels.com/photos/175740/pexels-photo-175740.jpeg", title: "Black Olives", desc: "Mediterranean Sourced" },
-                { img: "https://images.pexels.com/photos/34413630/pexels-photo-34413630.jpeg", title: "Prosciutto", desc: "Thinly Sliced" },
-                { img: "https://images.pexels.com/photos/8963968/pexels-photo-8963968.jpeg", title: "Truffle Oil", desc: "Aromatic Finish" }
+                { img: "https://images.pexels.com/photos/11710529/pexels-photo-11710529.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Pepperoni", desc: "Aged & Cured" },
+                { img: "https://images.pexels.com/photos/29935496/pexels-photo-29935496.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Mushrooms", desc: "Earthy & Fresh" },
+                { img: "https://images.pexels.com/photos/175740/pexels-photo-175740.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Black Olives", desc: "Mediterranean Sourced" },
+                { img: "https://images.pexels.com/photos/34413630/pexels-photo-34413630.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Prosciutto", desc: "Thinly Sliced" },
+                { img: "https://images.pexels.com/photos/8963968/pexels-photo-8963968.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Truffle Oil", desc: "Aromatic Finish" }
               ].map((item, idx) => (
                 <ScrollStackItem key={idx}>
                   <div className="bg-[#FFF9F2] rounded-[2rem] p-6 shadow-sm border border-[#eaddcf] flex flex-col items-center">
