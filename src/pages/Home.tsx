@@ -46,7 +46,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center relative z-10">
           <div className="order-2 md:order-1 relative">
             <div className="absolute inset-0 translate-x-4 -translate-y-4 bg-white/20 rounded-[2rem] -z-10"></div>
-            <img src={IMAGES.chef} alt="Chef at work" className="w-full h-full object-cover rounded-[2rem] shadow-2xl transition-all duration-700 aspect-[3/4]" />
+            <img loading="lazy" src={IMAGES.chef} alt="Chef at work" className="w-full h-full object-cover rounded-[2rem] shadow-2xl transition-all duration-700 aspect-[3/4]" />
             <motion.div 
               initial={{ opacity: 0, y: 30, scale: 0.95 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -80,13 +80,13 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="group rounded-[2rem] overflow-hidden border border-zinc-100 shadow-sm bg-white aspect-[4/5] relative">
-              <img src={IMAGES.about1} alt="About 1" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img loading="lazy" src={IMAGES.about1} alt="About 1" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </div>
             <div className="group rounded-[2rem] overflow-hidden border border-zinc-100 shadow-sm bg-white aspect-[4/5] relative md:-mt-8 z-10">
-              <img src={IMAGES.about2} alt="About 2" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img loading="lazy" src={IMAGES.about2} alt="About 2" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </div>
             <div className="group rounded-[2rem] overflow-hidden border border-zinc-100 shadow-sm bg-white aspect-[4/5] relative">
-              <img src={IMAGES.about3} alt="About 3" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img loading="lazy" src={IMAGES.about3} alt="About 3" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </div>
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function Home() {
           </div>
           
           <div className="relative flex justify-center items-center group">
-             <img src={IMAGES.experience} alt="Enjoying JULIO Pizza" className="w-full max-w-md h-auto drop-shadow-2xl group-hover:scale-[1.02] transition-transform duration-700 rounded-[2rem] object-cover aspect-square" />
+             <img loading="lazy" src={IMAGES.experience} alt="Enjoying JULIO Pizza" className="w-full max-w-md h-auto drop-shadow-2xl group-hover:scale-[1.02] transition-transform duration-700 rounded-[2rem] object-cover aspect-square" />
           </div>
           
           <div className="flex flex-col space-y-12 md:text-right md:items-end">
@@ -155,7 +155,7 @@ export default function Home() {
                 <ScrollStackItem key={idx}>
                   <div className="bg-[#FFF9F2] rounded-[2rem] p-6 shadow-sm border border-[#eaddcf] flex flex-col items-center">
                     <div className="w-full h-48 md:h-64 flex items-center justify-center mb-6 rounded-2xl overflow-hidden bg-white/50">
-                      <img src={item.img} alt={item.title} className="w-full h-full object-cover" />
+                      <img loading="lazy" src={item.img} alt={item.title} className="w-full h-full object-cover" />
                     </div>
                     <div className="text-center">
                       <h4 className="font-mouse text-3xl uppercase tracking-wider text-[#f91814]">{item.title}</h4>
@@ -195,7 +195,7 @@ export default function Home() {
           <div className="flex gap-6 px-6">
              {IMAGES.gallery.map((img, i) => (
                 <div key={i} className="w-72 md:w-96 aspect-[4/5] md:aspect-square rounded-[2rem] overflow-hidden flex-shrink-0 relative group snap-center">
-                  <img src={img} alt="Gallery" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <img loading="lazy" src={img} alt="Gallery" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
                     <span className="text-[#F4A804] font-mouse tracking-widest uppercase text-sm mb-1 transform translate-y-4 group-hover:translate-y-0 group-active:translate-y-0 transition-transform duration-300">Our Craft</span>
                     <h4 className="text-white font-modak text-2xl tracking-wide transform translate-y-4 group-hover:translate-y-0 group-active:translate-y-0 transition-transform duration-300 delay-75">Artisan Details</h4>
@@ -204,7 +204,7 @@ export default function Home() {
              ))}
              {IMAGES.gallery.map((img, i) => (
                 <div key={`dup-${i}`} className="w-72 md:w-96 aspect-[4/5] md:aspect-square rounded-[2rem] overflow-hidden flex-shrink-0 relative group snap-center">
-                  <img src={img} alt="Gallery" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <img loading="lazy" src={img} alt="Gallery" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
                     <span className="text-[#F4A804] font-mouse tracking-widest uppercase text-sm mb-1 transform translate-y-4 group-hover:translate-y-0 group-active:translate-y-0 transition-transform duration-300">Our Craft</span>
                     <h4 className="text-white font-modak text-2xl tracking-wide transform translate-y-4 group-hover:translate-y-0 group-active:translate-y-0 transition-transform duration-300 delay-75">Artisan Details</h4>
@@ -233,7 +233,7 @@ export default function Home() {
           <div className="md:w-1/2 relative w-full aspect-square md:aspect-auto md:h-[600px]">
             <div className="absolute inset-0 translate-x-4 translate-y-4 bg-gradient-to-tr from-zinc-200 to-zinc-100 rounded-[2rem] -z-10"></div>
             <div className="w-full h-full rounded-[2rem] overflow-hidden bg-white border border-zinc-100 shadow-sm relative group">
-              <img src={IMAGES.cta} alt="CTA Pizza" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img loading="lazy" src={IMAGES.cta} alt="CTA Pizza" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </div>
           </div>
         </div>

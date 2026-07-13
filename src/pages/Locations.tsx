@@ -22,7 +22,7 @@ const LocationCard = ({ loc }: { loc: LocationType }) => {
     <div className="group relative rounded-[2rem] overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 border border-zinc-100 flex flex-col">
       <div className="aspect-[4/3] overflow-hidden relative bg-zinc-100">
         {loc.imgs.map((img, i) => (
-          <img 
+          <img loading="lazy" 
             key={i}
             src={img} 
             alt={`${loc.name} - ${i + 1}`} 

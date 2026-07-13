@@ -6,7 +6,7 @@ export default function Story() {
     <div className="pt-24 pb-32">
       <section className="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden mx-6 rounded-[2rem] mt-6">
         <div className="absolute inset-0 z-0">
-           <img src={IMAGES.storyHero} alt="Our Story" className="w-full h-full object-cover" />
+           <img loading="lazy" src={IMAGES.storyHero} alt="Our Story" className="w-full h-full object-cover" />
            <div className="absolute inset-0 bg-black/50"></div>
         </div>
         <div className="relative z-10 text-center max-w-3xl px-6">
@@ -27,7 +27,7 @@ export default function Story() {
           </div>
           
           <div className="w-full aspect-[21/9] rounded-[2rem] overflow-hidden my-12">
-            <img src={IMAGES.chef} alt="Chef preparing dough" className="w-full h-full object-cover transition-all duration-700" />
+            <img loading="lazy" src={IMAGES.chef} alt="Chef preparing dough" className="w-full h-full object-cover transition-all duration-700" />
           </div>
 
           <div className="prose prose-lg mx-auto text-zinc-600 font-inter leading-loose text-center">
@@ -41,10 +41,10 @@ export default function Story() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-12">
             <div className="w-full aspect-[4/5] rounded-[2rem] overflow-hidden group">
-              <img src={IMAGES.extra1} alt="Baking process" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img loading="lazy" src={IMAGES.extra1} alt="Baking process" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </div>
             <div className="w-full aspect-[4/5] rounded-[2rem] overflow-hidden group md:translate-y-12">
-              <img src={IMAGES.extra2} alt="Fresh pizza" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img loading="lazy" src={IMAGES.extra2} alt="Fresh pizza" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </div>
           </div>
         </div>

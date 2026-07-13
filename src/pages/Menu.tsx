@@ -38,7 +38,7 @@ export default function Menu() {
           {MENU_ITEMS.map((item) => (
             <div key={item.id} className="flex flex-col sm:flex-row gap-6 group cursor-pointer bg-white p-6 rounded-[2rem] shadow-sm hover:shadow-xl transition-all duration-300 border border-zinc-100">
               <div className="w-full sm:w-48 aspect-square rounded-[1.5rem] overflow-hidden flex-shrink-0">
-                <img src={item.image} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img loading="lazy" src={item.image} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div className="flex flex-col justify-center flex-grow">
                 <div className="flex justify-between items-start mb-2">
