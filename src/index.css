@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: "Inter", sans-serif;
+  --font-modak: "Modak", system-ui;
+  --font-mouse: "Mouse Memoirs", sans-serif;
+}
+
+@layer base {
+  ::selection {
+    background-color: #f91814;
+    color: white;
+  }
+}
