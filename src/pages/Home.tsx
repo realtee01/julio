@@ -1,5 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
+import ScrollStack, { ScrollStackItem } from '../components/ScrollStack';
 import { IMAGES } from '../data';
 
 export default function Home() {
@@ -38,10 +40,16 @@ export default function Home() {
           <div className="order-2 md:order-1 relative">
             <div className="absolute inset-0 translate-x-4 -translate-y-4 bg-white/20 rounded-[2rem] -z-10"></div>
             <img src={IMAGES.chef} alt="Chef at work" className="w-full h-full object-cover rounded-[2rem] shadow-2xl transition-all duration-700 aspect-[3/4]" />
-            <div className="absolute -bottom-8 -right-8 bg-white text-[#f91814] p-8 rounded-2xl shadow-xl max-w-xs hidden md:block">
+            <motion.div 
+              initial={{ opacity: 0, y: 30, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
+              viewport={{ once: true, margin: "-100px" }}
+              className="absolute -bottom-8 -right-8 bg-white text-[#f91814] p-8 rounded-2xl shadow-xl max-w-xs hidden md:block"
+            >
               <iconify-icon icon="solar:quote-right-bold" class="text-4xl opacity-50 mb-2"></iconify-icon>
               <p className="font-mouse text-2xl uppercase tracking-widest leading-relaxed">"The secret is in the time we give our dough."</p>
-            </div>
+            </motion.div>
           </div>
           <div className="order-1 md:order-2 flex flex-col space-y-8">
             <h2 className="text-5xl md:text-7xl font-modak uppercase text-white leading-none">Artisan Craft.</h2>
@@ -118,31 +126,33 @@ export default function Home() {
           <div className="text-center mb-20">
             <h2 className="text-4xl md:text-6xl font-modak text-[#f91814] uppercase">Premium Ingredients</h2>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
-            <div className="group flex flex-col items-center">
-              <div className="w-full aspect-square flex items-center justify-center mb-6">
-                <img src={IMAGES.ingredients.tomato} alt="Tomato" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 mix-blend-multiply" />
-              </div>
-              <h4 className="font-mouse text-2xl uppercase tracking-wider text-[#f91814]">Fresh Tomatoes</h4>
-            </div>
-            <div className="group flex flex-col items-center md:translate-y-4">
-              <div className="w-full aspect-square flex items-center justify-center mb-6">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk62OBoJl4MBahkLZbkO10XKP_twp-Hd5qKZHDdtO0yRawexf2o8JJ3WQ&s=10" alt="Cheese" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 mix-blend-multiply" />
-              </div>
-              <h4 className="font-mouse text-2xl uppercase tracking-wider text-[#f91814]">Melted Mozzarella</h4>
-            </div>
-            <div className="group flex flex-col items-center">
-              <div className="w-full aspect-square flex items-center justify-center mb-6">
-                <img src={IMAGES.ingredients.dough} alt="Dough" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 mix-blend-multiply" />
-              </div>
-              <h4 className="font-mouse text-2xl uppercase tracking-wider text-[#f91814]">Artisan Dough</h4>
-            </div>
-            <div className="group flex flex-col items-center md:translate-y-4">
-              <div className="w-full aspect-square flex items-center justify-center mb-6">
-                <img src={IMAGES.ingredients.basil} alt="Basil" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 mix-blend-multiply" />
-              </div>
-              <h4 className="font-mouse text-2xl uppercase tracking-wider text-[#f91814]">Fresh Basil</h4>
-            </div>
+          <div className="h-[70vh] md:h-[800px] w-full max-w-2xl mx-auto rounded-[3rem] overflow-hidden bg-white shadow-xl border border-zinc-100">
+            <ScrollStack 
+              useWindowScroll={false} 
+              itemDistance={80} 
+              baseScale={0.8}
+              scaleDuration={0.4}
+              blurAmount={2}
+            >
+              {[
+                { img: IMAGES.ingredients.tomato, title: "Fresh Tomatoes", desc: "Hand-picked San Marzano" },
+                { img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk62OBoJl4MBahkLZbkO10XKP_twp-Hd5qKZHDdtO0yRawexf2o8JJ3WQ&s=10", title: "Melted Mozzarella", desc: "100% Buffalo Milk" },
+                { img: IMAGES.ingredients.dough, title: "Artisan Dough", desc: "72-hour Fermentation" },
+                { img: IMAGES.ingredients.basil, title: "Fresh Basil", desc: "Locally Grown" }
+              ].map((item, idx) => (
+                <ScrollStackItem key={idx}>
+                  <div className="bg-[#FFF9F2] rounded-[2rem] p-6 shadow-sm border border-[#eaddcf] flex flex-col items-center">
+                    <div className="w-full h-48 md:h-64 flex items-center justify-center mb-6">
+                      <img src={item.img} alt={item.title} className="w-full h-full object-contain mix-blend-multiply" />
+                    </div>
+                    <div className="text-center">
+                      <h4 className="font-mouse text-3xl uppercase tracking-wider text-[#f91814]">{item.title}</h4>
+                      <p className="text-zinc-500 font-inter text-sm mt-2">{item.desc}</p>
+                    </div>
+                  </div>
+                </ScrollStackItem>
+              ))}
+            </ScrollStack>
           </div>
         </div>
       </section>
