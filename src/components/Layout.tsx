@@ -98,13 +98,13 @@ export default function Layout() {
               Elevating the art of pizza making. Artisanal ingredients, traditional methods, and a passion for culinary excellence.
             </p>
             <div className="flex space-x-6 pt-2">
-              <a href="#" className="text-white/70 hover:text-white transition-colors duration-300">
+              <a href="https://instagram.com" className="text-white/70 hover:text-white transition-colors duration-300">
                 <iconify-icon icon="mdi:instagram" class="text-xl"></iconify-icon>
               </a>
-              <a href="#" className="text-white/70 hover:text-white transition-colors duration-300">
+              <a href="https://facebook.com" className="text-white/70 hover:text-white transition-colors duration-300">
                 <iconify-icon icon="mdi:facebook" class="text-xl"></iconify-icon>
               </a>
-              <a href="#" className="text-white/70 hover:text-white transition-colors duration-300">
+              <a href="https://twitter.com" className="text-white/70 hover:text-white transition-colors duration-300">
                 <iconify-icon icon="mdi:twitter" class="text-xl"></iconify-icon>
               </a>
             </div>
@@ -150,8 +150,8 @@ export default function Layout() {
             <span className="uppercase tracking-[0.2em] text-[10px] font-medium opacity-80 hover:opacity-100 transition-all cursor-default">BUILDWITHTOBI</span>
           </div>
           <div className="flex space-x-6 uppercase tracking-wider text-[10px]">
-            <a href="#" className="hover:text-white transition-colors duration-300">Legal Notice</a>
-            <a href="#" className="hover:text-white transition-colors duration-300">Privacy Policy</a>
+            <Link to="#" className="hover:text-white transition-colors duration-300">Legal Notice</Link>
+            <Link to="#" className="hover:text-white transition-colors duration-300">Privacy Policy</Link>
           </div>
         </div>
       </footer>

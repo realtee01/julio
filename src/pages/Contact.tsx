@@ -44,10 +44,10 @@ export default function Contact() {
             <div className="relative z-10 mt-16 pt-8 border-t border-zinc-800">
               <h4 className="font-mouse text-lg uppercase tracking-widest mb-4">Follow Us</h4>
               <div className="flex space-x-4">
-                <a href="#" className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-white hover:bg-[#f91814] transition-colors">
+                <a href="https://instagram.com" className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-white hover:bg-[#f91814] transition-colors">
                   <iconify-icon icon="mdi:instagram" class="text-xl"></iconify-icon>
                 </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-white hover:bg-[#f91814] transition-colors">
+                <a href="https://facebook.com" className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-white hover:bg-[#f91814] transition-colors">
                   <iconify-icon icon="mdi:facebook" class="text-xl"></iconify-icon>
                 </a>
               </div>
