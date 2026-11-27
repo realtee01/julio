@@ -4,6 +4,10 @@
   --font-inter: "Inter", sans-serif;
   --font-modak: "Modak", system-ui;
   --font-mouse: "Mouse Memoirs", sans-serif;
+  --color-background: #F4EBE1;
+  --color-foreground: #2c1608;
+  --color-primary: #f91814;
+  --color-muted-foreground: #786557;
 }
 
 @layer base {

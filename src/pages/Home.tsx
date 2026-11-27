@@ -1,11 +1,141 @@
 import React, { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import ScrollStack, { ScrollStackItem } from '../components/ScrollStack';
+import DishOrbitCarousel, { type Dish } from '../components/ui/dish-orbit-carousel';
 import { IMAGES } from '../data';
+
+const PREMIUM_INGREDIENT_DISHES: Dish[] = [
+  {
+    eyebrow: '#1 Signature Base',
+    title: 'Fresh',
+    subtitle: 'Tomatoes',
+    label: 'Fresh Tomatoes',
+    image: IMAGES.ingredients.tomato,
+    rating: 4.9,
+    chef: 'Chef Julio',
+    kitchen: 'San Marzano Harvest · Naples',
+    description: 'Vine-ripened San Marzano tomatoes crushed by hand with sea salt for bright, velvety sweetness.',
+    likes: 412,
+    ingredients: ['San Marzano DOP', 'Sea Salt', 'Extra Virgin Olive Oil', 'Sweet Basil'],
+    accent: '#f4978e',
+  },
+  {
+    eyebrow: '#2 Creamy Heart',
+    title: 'Melted',
+    subtitle: 'Mozzarella',
+    label: 'Melted Mozzarella',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk62OBoJl4MBahkLZbkO10XKP_twp-Hd5qKZHDdtO0yRawexf2o8JJ3WQ&s=10',
+    rating: 4.9,
+    chef: 'Chef Julio',
+    kitchen: '100% Buffalo Milk · Campania',
+    description: 'Hand-pulled mozzarella di bufala that melts into silky ribbons across our wood-fired pies.',
+    likes: 389,
+    ingredients: ['Buffalo Milk', 'Natural Whey', 'Sea Salt', 'Fresh Curd'],
+    accent: '#e9c46a',
+  },
+  {
+    eyebrow: '#3 The Foundation',
+    title: 'Artisan',
+    subtitle: 'Dough',
+    label: 'Artisan Dough',
+    image: IMAGES.ingredients.dough,
+    rating: 5.0,
+    chef: 'Chef Julio',
+    kitchen: '72-Hour Cold Fermentation',
+    description: 'Slow-fermented Tipo 00 flour dough blistered in a 485°C oak-fired oven for an airy, crisp crust.',
+    likes: 524,
+    ingredients: ['Tipo 00 Flour', 'Spring Water', 'Mother Starter', '72h Cold Proof'],
+    accent: '#d4a373',
+  },
+  {
+    eyebrow: '#4 Garden Finish',
+    title: 'Fresh',
+    subtitle: 'Basil',
+    label: 'Fresh Basil',
+    image: IMAGES.ingredients.basil,
+    rating: 4.8,
+    chef: 'Chef Julio',
+    kitchen: 'Locally Grown · Daily Pick',
+    description: 'Fragrant sweet Genovese basil leaves torn fresh over every bubbling pie straight from the hearth.',
+    likes: 296,
+    ingredients: ['Genovese Basil', 'Cold-Pressed EVOO', 'Morning Harvest'],
+    accent: '#84a98c',
+  },
+  {
+    eyebrow: '#5 Crowd Favorite',
+    title: 'Cured',
+    subtitle: 'Pepperoni',
+    label: 'Cured Pepperoni',
+    image: 'https://images.pexels.com/photos/11710529/pexels-photo-11710529.jpeg?auto=compress&cs=tinysrgb&w=800',
+    rating: 4.9,
+    chef: 'Chef Julio',
+    kitchen: 'Aged & Spiced · Wood-Fired Crisp',
+    description: 'Naturally cured pepperoni sliced thin so every cup chars and crisps around the edges in the oven.',
+    likes: 478,
+    ingredients: ['Aged Pork', 'Smoked Paprika', 'Cracked Pepper', 'Fennel Seed'],
+    accent: '#e76f51',
+  },
+  {
+    eyebrow: '#6 Forest Aroma',
+    title: 'Wild',
+    subtitle: 'Mushrooms',
+    label: 'Wild Mushrooms',
+    image: 'https://images.pexels.com/photos/29935496/pexels-photo-29935496.jpeg?auto=compress&cs=tinysrgb&w=800',
+    rating: 4.8,
+    chef: 'Chef Julio',
+    kitchen: 'Earthy & Roasted · Seasonal',
+    description: 'Wood-roasted cremini and wild mushrooms finished with fresh thyme and roasted garlic oil.',
+    likes: 318,
+    ingredients: ['Cremini', 'Porcini Dust', 'Fresh Thyme', 'Garlic Oil'],
+    accent: '#b5838d',
+  },
+  {
+    eyebrow: '#7 Briny Depth',
+    title: 'Black',
+    subtitle: 'Olives',
+    label: 'Black Olives',
+    image: 'https://images.pexels.com/photos/175740/pexels-photo-175740.jpeg?auto=compress&cs=tinysrgb&w=800',
+    rating: 4.7,
+    chef: 'Chef Julio',
+    kitchen: 'Mediterranean Sourced',
+    description: 'Sun-ripened Mediterranean black olives cured in herbs for a rich, savory contrast to sweet tomato.',
+    likes: 264,
+    ingredients: ['Kalamata Olives', 'Oregano', 'Lemon Zest', 'Olive Brine'],
+    accent: '#9c89b8',
+  },
+  {
+    eyebrow: '#8 Delicate Craft',
+    title: 'Parma',
+    subtitle: 'Prosciutto',
+    label: 'Parma Prosciutto',
+    image: 'https://images.pexels.com/photos/34413630/pexels-photo-34413630.jpeg?auto=compress&cs=tinysrgb&w=800',
+    rating: 4.9,
+    chef: 'Chef Julio',
+    kitchen: '24-Month Aged · Paper Thin',
+    description: 'Silky ribbons of aged Italian prosciutto draped over hot pizza right after baking for melt-in-mouth richness.',
+    likes: 441,
+    ingredients: ['Prosciutto di Parma', '24-Month Cure', 'Baby Arugula', 'Parmigiano'],
+    accent: '#e5989b',
+  },
+  {
+    eyebrow: '#9 Luxury Drizzle',
+    title: 'Truffle',
+    subtitle: 'Oil',
+    label: 'Truffle Oil',
+    image: 'https://images.pexels.com/photos/8963968/pexels-photo-8963968.jpeg?auto=compress&cs=tinysrgb&w=800',
+    rating: 4.9,
+    chef: 'Chef Julio',
+    kitchen: 'Aromatic Finish · Umbria',
+    description: 'Cold-pressed olive oil infused with black Umbrian truffle for an unmistakable, intoxicating aroma.',
+    likes: 367,
+    ingredients: ['Black Truffle', 'First-Press EVOO', 'Flaky Sea Salt'],
+    accent: '#d8b26e',
+  },
+];
 
 export default function Home() {
   const galleryRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
 
   const scrollGalleryRight = () => {
     if (galleryRef.current) {
@@ -128,48 +258,24 @@ export default function Home() {
       </section>
 
       {/* SECTION 5 - Ingredients */}
-      <section className="bg-[#F4EBE1] py-32 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-6xl font-modak text-[#f91814] uppercase mb-4">Premium Ingredients</h2>
-            <div className="flex items-center justify-center space-x-2 text-zinc-500">
-              <span className="font-mouse uppercase tracking-widest text-xl">Slide down for more</span>
-              <iconify-icon icon="solar:arrow-down-linear" class="text-xl animate-bounce"></iconify-icon>
-            </div>
+      <section className="bg-[#F4EBE1] pt-24 pb-8">
+        <div className="max-w-7xl mx-auto px-6 text-center mb-6">
+          <h2 className="text-4xl md:text-6xl font-modak text-[#f91814] uppercase mb-4">Premium Ingredients</h2>
+          <div className="flex items-center justify-center space-x-2 text-zinc-500">
+            <span className="font-mouse uppercase tracking-widest text-xl">Scroll or swipe to explore</span>
+            <iconify-icon icon="solar:arrow-down-linear" class="text-xl animate-bounce"></iconify-icon>
           </div>
-          <div className="h-[70vh] md:h-[800px] w-full max-w-2xl mx-auto rounded-[3rem] overflow-hidden bg-white shadow-xl border border-zinc-100">
-            <ScrollStack 
-              useWindowScroll={false} 
-              itemDistance={80} 
-              baseScale={0.8}
-              scaleDuration={0.4}
-              blurAmount={2}
-            >
-              {[
-                { img: IMAGES.ingredients.tomato, title: "Fresh Tomatoes", desc: "Hand-picked San Marzano" },
-                { img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk62OBoJl4MBahkLZbkO10XKP_twp-Hd5qKZHDdtO0yRawexf2o8JJ3WQ&s=10", title: "Melted Mozzarella", desc: "100% Buffalo Milk" },
-                { img: IMAGES.ingredients.dough, title: "Artisan Dough", desc: "72-hour Fermentation" },
-                { img: IMAGES.ingredients.basil, title: "Fresh Basil", desc: "Locally Grown" },
-                { img: "https://images.pexels.com/photos/11710529/pexels-photo-11710529.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Pepperoni", desc: "Aged & Cured" },
-                { img: "https://images.pexels.com/photos/29935496/pexels-photo-29935496.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Mushrooms", desc: "Earthy & Fresh" },
-                { img: "https://images.pexels.com/photos/175740/pexels-photo-175740.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Black Olives", desc: "Mediterranean Sourced" },
-                { img: "https://images.pexels.com/photos/34413630/pexels-photo-34413630.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Prosciutto", desc: "Thinly Sliced" },
-                { img: "https://images.pexels.com/photos/8963968/pexels-photo-8963968.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Truffle Oil", desc: "Aromatic Finish" }
-              ].map((item, idx) => (
-                <ScrollStackItem key={idx}>
-                  <div className="bg-[#FFF9F2] rounded-[2rem] p-6 shadow-sm border border-[#eaddcf] flex flex-col items-center">
-                    <div className="w-full h-48 md:h-64 flex items-center justify-center mb-6 rounded-2xl overflow-hidden bg-white/50">
-                      <img loading="lazy" src={item.img} alt={item.title} className="w-full h-full object-cover" />
-                    </div>
-                    <div className="text-center">
-                      <h4 className="font-mouse text-3xl uppercase tracking-wider text-[#f91814]">{item.title}</h4>
-                      <p className="text-zinc-500 font-inter text-sm mt-2">{item.desc}</p>
-                    </div>
-                  </div>
-                </ScrollStackItem>
-              ))}
-            </ScrollStack>
-          </div>
+        </div>
+        <div className="w-full">
+          <DishOrbitCarousel
+            dishes={PREMIUM_INGREDIENT_DISHES}
+            height="100svh"
+            loop={false}
+            playLabel="Our story"
+            orderLabel="Order pizza"
+            onPlay={() => navigate('/story')}
+            onOrder={() => navigate('/menu')}
+          />
         </div>
       </section>
 

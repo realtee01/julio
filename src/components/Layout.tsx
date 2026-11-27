@@ -1,11 +1,30 @@
 import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
+import { Flame, X } from 'lucide-react';
+import { useLoyalty } from '../context/LoyaltyContext';
+
+const ROUTE_TITLES: Record<string, string> = {
+  '/': 'JULIO | Artisan Pizzas',
+  '/menu': 'Menu | JULIO Artisan Pizzas',
+  '/rewards': 'Loyalty Rewards | JULIO Artisan Pizzas',
+  '/story': 'Our Story | JULIO Artisan Pizzas',
+  '/locations': 'Locations | JULIO Artisan Pizzas',
+  '/contact': 'Contact | JULIO Artisan Pizzas',
+};
 
 export default function Layout() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const {
+    points,
+    currentTier,
+    nextRewardGoal,
+    rewardProgressPercent,
+    notification,
+    dismissNotification,
+  } = useLoyalty();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,20 +37,22 @@ export default function Layout() {
   useEffect(() => {
     window.scrollTo(0, 0);
     setMobileMenuOpen(false);
+    document.title = ROUTE_TITLES[location.pathname] ?? 'JULIO | Artisan Pizzas';
   }, [location.pathname]);
 
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Menu', path: '/menu' },
+    { name: 'Loyalty Rewards', path: '/rewards' },
     { name: 'Story', path: '/story' },
     { name: 'Locations', path: '/locations' },
     { name: 'Contact', path: '/contact' },
   ];
 
   return (
-    <div className="bg-[#F4EBE1] font-inter text-[#2c1608] antialiased min-h-screen flex flex-col relative overflow-hidden">
+    <div className="bg-[#F4EBE1] font-inter text-[#2c1608] antialiased min-h-screen flex flex-col relative overflow-x-clip">
       <nav className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-2' : 'bg-transparent py-4'}`}>
-        <div className="max-w-7xl mx-auto flex justify-between items-center px-6">
+        <div className="max-w-7xl mx-auto flex justify-between items-center px-6 gap-4">
           <div className="flex items-center space-x-2 md:space-x-4">
             {location.pathname !== '/' && (
               <button 
@@ -44,7 +65,7 @@ export default function Layout() {
             )}
             <Link to="/" className="uppercase text-4xl text-[#f91814] font-modak tracking-wider">Julio</Link>
           </div>
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-7">
             {navLinks.map((link) => (
               <Link 
                 key={link.path}
@@ -55,12 +76,38 @@ export default function Layout() {
               </Link>
             ))}
           </div>
-          <Link to="/menu" className="bg-[#f91814] hover:bg-red-700 transition-colors duration-300 text-white rounded-full px-6 py-2.5 text-sm font-medium hidden md:block shadow-md shadow-red-500/20">
-            Order Now
-          </Link>
+          <div className="hidden md:flex items-center space-x-3">
+            <Link
+              to="/rewards"
+              className={`flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full border transition-all duration-300 ${
+                location.pathname === '/rewards'
+                  ? 'bg-[#FFF9F2] border-[#f91814] shadow-sm'
+                  : 'bg-white/85 hover:bg-white border-zinc-200/80 shadow-xs'
+              }`}
+              title={`${currentTier.name} · ${points} / ${nextRewardGoal.pointsCost} pts toward ${nextRewardGoal.title}`}
+            >
+              <Flame className="w-4 h-4 text-[#f91814] flex-shrink-0" />
+              <div className="flex flex-col min-w-[82px]">
+                <div className="flex items-center justify-between text-[10px] leading-none mb-1">
+                  <span className="font-semibold text-[#2c1608]">{points} pts</span>
+                  <span className="text-zinc-400 font-mono">{rewardProgressPercent}%</span>
+                </div>
+                <div className="w-full h-1.5 bg-zinc-200/80 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-to-r from-[#f91814] to-[#F4A804] rounded-full transition-all duration-500"
+                    style={{ width: `${rewardProgressPercent}%` }}
+                  />
+                </div>
+              </div>
+            </Link>
+            <Link to="/menu" className="bg-[#f91814] hover:bg-red-700 transition-colors duration-300 text-white rounded-full px-6 py-2.5 text-sm font-medium shadow-md shadow-red-500/20 whitespace-nowrap">
+              Order Now
+            </Link>
+          </div>
           <button 
-            className="md:hidden text-zinc-900 text-2xl"
+            className="lg:hidden text-zinc-900 text-2xl"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle Menu"
           >
             <iconify-icon icon={mobileMenuOpen ? "solar:close-circle-linear" : "solar:hamburger-menu-linear"} stroke-width="1.5"></iconify-icon>
           </button>
@@ -68,8 +115,32 @@ export default function Layout() {
       </nav>
 
       {/* Mobile Menu */}
-      <div className={`fixed inset-0 bg-white z-40 transition-transform duration-500 ease-in-out md:hidden ${mobileMenuOpen ? 'translate-y-0' : '-translate-y-full'}`}>
-        <div className="flex flex-col items-center justify-center h-full space-y-8">
+      <div className={`fixed inset-0 bg-white z-40 transition-transform duration-500 ease-in-out lg:hidden ${mobileMenuOpen ? 'translate-y-0' : '-translate-y-full'}`}>
+        <div className="flex flex-col items-center justify-center h-full space-y-6 px-6">
+          <Link
+            to="/rewards"
+            className="w-full max-w-xs bg-[#FFF9F2] border border-[#eaddcf] rounded-2xl p-4 shadow-xs"
+          >
+            <div className="flex items-center justify-between text-xs mb-1.5">
+              <span className="inline-flex items-center space-x-1.5 font-semibold text-[#f91814] uppercase tracking-wider">
+                <Flame className="w-3.5 h-3.5" />
+                <span>{currentTier.name}</span>
+              </span>
+              <span className="font-mono font-bold text-[#2c1608]">{points} pts</span>
+            </div>
+            <div className="w-full h-2 bg-zinc-200 rounded-full overflow-hidden mb-1.5">
+              <div
+                className="h-full bg-gradient-to-r from-[#f91814] to-[#F4A804] rounded-full transition-all duration-500"
+                style={{ width: `${rewardProgressPercent}%` }}
+              />
+            </div>
+            <p className="text-[11px] text-zinc-500 truncate">
+              {points >= nextRewardGoal.pointsCost
+                ? `Reward unlocked: ${nextRewardGoal.title}`
+                : `${nextRewardGoal.pointsCost - points} pts to ${nextRewardGoal.title}`}
+            </p>
+          </Link>
+
           {navLinks.map((link) => (
             <Link 
               key={link.path}
@@ -79,11 +150,35 @@ export default function Layout() {
               {link.name}
             </Link>
           ))}
-          <Link to="/menu" className="bg-[#f91814] text-white rounded-full px-8 py-4 text-lg font-medium mt-8 font-mouse tracking-widest uppercase">
+          <Link to="/menu" className="bg-[#f91814] text-white rounded-full px-8 py-4 text-lg font-medium mt-4 font-mouse tracking-widest uppercase">
             Order Now
           </Link>
         </div>
       </div>
+
+      {/* Loyalty Points Toast */}
+      {notification && (
+        <div className="fixed bottom-6 right-6 z-50 max-w-sm bg-[#2c1608] text-white px-5 py-4 rounded-2xl shadow-2xl border border-white/10 flex items-start space-x-3">
+          <Flame className="w-5 h-5 text-[#F4A804] flex-shrink-0 mt-0.5" />
+          <div className="text-sm leading-snug flex-grow">
+            <p className="font-medium">{notification.message}</p>
+            <Link
+              to="/rewards"
+              className="text-xs uppercase tracking-wider text-[#F4A804] hover:underline font-semibold inline-block mt-1"
+            >
+              View Loyalty Rewards
+            </Link>
+          </div>
+          <button
+            type="button"
+            onClick={dismissNotification}
+            aria-label="Dismiss notification"
+            className="text-white/60 hover:text-white transition-colors"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       <main className="flex-grow">
         <Outlet />
